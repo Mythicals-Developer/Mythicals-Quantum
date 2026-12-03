@@ -1,6 +1,6 @@
 {
   "name": "@mythicals_agents/mythicals",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Mythicals \u2014 a quantum workbench. Build and simulate quantum circuits locally, export OpenQASM, and run on real QPUs through your own account.",
   "main": "src/main.js",
   "author": "Mythicals",
@@ -12,9 +12,11 @@
     "pack": "electron-builder --dir",
     "dist": "electron-builder -wl"
   },
-  "devDependencies": {
-    "electron-builder": "^25.1.8",
+  "dependencies": {
     "electron": "^33.2.1"
+  },
+  "devDependencies": {
+    "electron-builder": "^25.1.8"
   },
   "build": {
     "appId": "com.mythicals.app",
@@ -51,7 +53,6 @@
       "icon": "assets/icon.png"
     }
   },
-  "dependencies": {},
   "bin": {
     "mythicals": "bin/cli.js"
   },
@@ -59,6 +60,7 @@
     "src/**/*",
     "assets/**/*",
     "bin/**/*",
+    "bridge/**/*",
     "README.md",
     "LICENSE"
   ],
@@ -83,10 +85,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/USER/mythicals.git"
+    "url": "git+https://github.com/Mythicals-Developer/Mythicals-Quantum.git"
   },
-  "homepage": "https://github.com/USER/mythicals#readme",
+  "homepage": "https://mythicals.org",
   "bugs": {
-    "url": "https://github.com/USER/mythicals/issues"
+    "url": "https://github.com/Mythicals-Developer/Mythicals-Quantum/issues"
   }
 }
