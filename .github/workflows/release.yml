@@ -1,0 +1,40 @@
+name: Release
+
+# Build macOS / Windows / Linux desktop apps and attach them to a GitHub Release.
+# Trigger: push a tag like v0.2.0  ->  git tag v0.2.0 && git push origin v0.2.0
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install
+        run: npm install
+
+      - name: Test the quantum engine
+        run: npm test
+
+      - name: Build & publish installers
+        run: npx --no-install electron-builder --publish always
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # unsigned macOS build (no Apple cert) — users right-click → Open on first launch
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
