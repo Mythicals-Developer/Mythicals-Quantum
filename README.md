@@ -1,10 +1,8 @@
 <div align="center">
 
-# ⚛ Mythicals
+<img src="assets/banner.png" alt="Mythicals — A quantum workbench" width="100%" />
 
-### A quantum workbench — free, open source, and local-first.
-
-**Build and simulate quantum circuits on your own machine, export OpenQASM 3, run them on real QPUs through your own account, and run provably-fair web3 draws — with no account, no telemetry, and no markup.**
+<br/><br/>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-edeef1.svg?style=flat-square&labelColor=09090b)](LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40mythicals__agents%2Fmythicals-cb3837.svg?style=flat-square&labelColor=09090b)](https://www.npmjs.com/package/@mythicals_agents/mythicals)
