@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+<title>Mythicals</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="side-brand" title="Mythicals"><span class="star"></span><span class="nm">Mythicals</span></div>
+    
+    <button class="newbtn" id="newBtn">
+      <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span>New session</span><kbd>Ctrl N</kbd>
+    </button>
+    <nav class="side-nav" id="sideNav">
+      <a class="on" data-v="capabilities"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 10l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5z"/></svg>Capabilities</a>
+      <a data-v="activity"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l2 6 4-14 2 8h6"/></svg>Activity</a>
+      <a data-v="plugins"><svg class="i" viewBox="0 0 24 24"><path d="M10 3v4H6v4H3v6h7v3M14 3v4h4v4h3v6h-7v3"/></svg>Plugins</a>
+      <a data-v="messaging"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Messaging</a>
+      <a data-v="artifacts"><svg class="i" viewBox="0 0 24 24"><path d="M14 3v5h5M14 3l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg>Artifacts</a>
+      <a data-v="jobs"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Scheduled jobs</a>
+      <a data-v="wallet"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l0-1a2 2 0 0 1 2-2h11M17 13h.01"/></svg>Wallet</a>
+    </nav>
+    <div class="side-search">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="sessSearch" placeholder="Search sessions…" />
+    </div>
+    <div class="side-tools" id="sideTools">
+      <button title="Warnings"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"/></svg></button>
+      <button title="Terminal"><svg class="i" viewBox="0 0 24 24"><path d="M5 7l4 5-4 5M12 17h7"/></svg></button>
+      <button title="Idle"><circle cx="12" cy="12" r="7"/></button>
+      <button class="right" id="setBtn" title="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1l-.4-2.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6a7 7 0 0 0 .1-1z"/></svg></button>
+    </div>
+    <div class="side-sess">
+      <div class="sg">Sessions</div>
+      <div class="sg2">TODAY</div>
+      <div id="sessList" class="sess-list"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="view" id="view" hidden></div>
+    <div class="chat" id="chat">
+      <div class="empty" id="empty">
+        <div class="empty-art" aria-hidden="true"></div>
+        <h1>Intelligence in motion.</h1>
+        <p>Your agent — its own cloud, its own wallet. Ask it anything to begin a session.</p>
+        <div class="chips">
+          <button class="chip" data-p="Find the bugs in calculator.py and fix them.">Find & fix bugs in a file</button>
+          <button class="chip" data-p="Write a Python script that watches a folder and backs up new files.">Watch a folder & back up</button>
+          <button class="chip" data-p="Explain how an agent with its own wallet pays for API calls.">How the wallet works</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="composer" id="composer">
+      <div class="pill">
+        <button type="button" class="ic" title="Attach"><svg class="i" viewBox="0 0 24 24"><path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L13 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/></svg></button>
+        <textarea id="input" rows="1" placeholder="Mythicals is ready."></textarea>
+        <div class="pill-r">
+          <button type="button" class="model-sel" id="modelSel" title="Model">
+            <span id="modelName">no model</span>
+            <svg class="i sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <button type="submit" class="send" id="send" title="Send">
+            <svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="pill-foot"><span id="status">not configured — open settings</span></div>
+      <div class="prov-menu" id="provMenu" hidden></div>
+    </form>
+  </main>
+</div>
+
+<!-- SETTINGS -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h2>Providers</h2><button class="x" id="closeSet">esc</button></div>
+    <label>Provider to edit<select id="provSel"></select></label>
+    <label>Name<input id="pName" placeholder="e.g. NVIDIA" /></label>
+    <label>Endpoint / Base URL
+      <input id="baseUrl" placeholder="https://…/v1   —   or a RunPod endpoint id" />
+      <small>Full OpenAI-compatible base URL (NVIDIA, local Ollama, bring-your-own), or a RunPod serverless endpoint id.</small>
+    </label>
+    <label>API key<input id="apiKey" type="password" placeholder="leave empty for local models" /></label>
+    <label>Model<input id="model" placeholder="model id" /></label>
+    <label>System prompt (shared)<textarea id="system" rows="3"></textarea></label>
+    <div class="modal-foot"><span class="hint" id="setHint"></span><button class="save" id="saveSet">Save</button></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

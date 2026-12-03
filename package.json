@@ -1,0 +1,88 @@
+{
+  "name": "mythicals",
+  "version": "0.1.0",
+  "description": "Mythicals \u2014 an agent with its own cloud and wallet. Desktop client.",
+  "main": "src/main.js",
+  "author": "Mythicals",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder -wl"
+  },
+  "devDependencies": {
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mythicals.app",
+    "productName": "Mythicals",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development",
+      "icon": "assets/icon.png"
+    }
+  },
+  "dependencies": {
+    "electron": "^33.2.1"
+  },
+  "bin": {
+    "mythicals": "bin/cli.js"
+  },
+  "files": [
+    "src/**/*",
+    "assets/**/*",
+    "bin/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "ai",
+    "agent",
+    "llm",
+    "chat",
+    "desktop",
+    "electron",
+    "openai",
+    "nvidia",
+    "runpod",
+    "ollama",
+    "local-ai"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/USER/mythicals.git"
+  },
+  "homepage": "https://github.com/USER/mythicals#readme",
+  "bugs": {
+    "url": "https://github.com/USER/mythicals/issues"
+  }
+}
