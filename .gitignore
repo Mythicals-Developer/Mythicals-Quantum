@@ -1,11 +1,19 @@
+# secrets — never commit
+.npmrc
+config.json
+config.local.json
+.env
+.env.*
+*.pem
+*.key
+
+# dependencies & build
 node_modules/
 dist/
 out/
+release/
+
+# logs / os
 *.log
 .DS_Store
 Thumbs.db
-# never commit local config (may contain API keys)
-config.json
-*.local
-
-.npmrc
