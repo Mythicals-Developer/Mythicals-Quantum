@@ -200,6 +200,11 @@ GET  <url>/<job_id>                                          ->  { "status": "co
 
 You pay the provider **directly** — Mythicals adds no markup and never sees the money.
 
+**Real IBM Quantum hardware** works today via the included **[Qiskit bridge](bridge/)**: a tiny
+server that submits your OpenQASM to IBM through the official `qiskit-ibm-runtime` SDK and
+speaks the contract above. Install qiskit, set your IBM token, run `bridge/ibm_bridge.py`,
+then point a backend at `http://localhost:8787`. Not a simulation — a real queued job.
+
 ---
 
 ## Verifiable fair draw (web3)
@@ -316,7 +321,8 @@ See the [contributors graph](https://github.com/Mythicals-Developer/Mythicals-Qu
 
 ## Roadmap
 
-- [ ] Native IBM Quantum (Qiskit Runtime) and AWS Braket adapters
+- [x] **IBM Quantum** via the included Qiskit bridge ([`bridge/`](bridge/)) — real hardware, official SDK
+- [ ] Native in-process IBM Quantum / AWS Braket adapters
 - [ ] Noise models (depolarizing, readout error, calibration)
 - [ ] Bloch-sphere & density-matrix visualizations
 - [ ] OpenQASM 3 **import** (not just export)

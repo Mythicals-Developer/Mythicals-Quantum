@@ -20,8 +20,12 @@ function runLocal(nameOrSpec, shots) {
      POST  <url>            { openqasm, shots }      -> { counts } | { job_id }
      GET   <url>/<job_id>                            -> { status, counts }
    Works today against any gateway that honors it (self-hosted sim server,
-   a proxy in front of IBM Quantum / Braket, etc.). Provider-specific
-   adapters (native IBM Runtime, Braket) layer on top of this later.
+   a proxy in front of IBM Quantum / Braket, etc.).
+
+   For IBM Quantum specifically, run the included Qiskit bridge
+   (bridge/ibm_bridge.py) — it submits to real hardware via the official
+   qiskit-ibm-runtime SDK and speaks this exact contract, so you just point a
+   backend at http://localhost:8787. Native in-process adapters may follow.
 */
 function runHTTP(cfg, nameOrSpec, shots) {
   if (typeof fetch !== "function") return Promise.reject(new Error("no fetch available in this runtime"));
