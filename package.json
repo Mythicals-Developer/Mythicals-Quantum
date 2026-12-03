@@ -1,9 +1,12 @@
 {
   "name": "@mythicals_agents/mythicals",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Mythicals \u2014 a quantum workbench. Build and simulate quantum circuits locally, export OpenQASM, and run on real QPUs through your own account.",
   "main": "src/main.js",
-  "author": "Mythicals",
+  "author": {
+    "name": "Mythicals",
+    "email": "noreply@mythicals.org"
+  },
   "license": "MIT",
   "scripts": {
     "start": "electron .",
@@ -19,6 +22,7 @@
   "build": {
     "appId": "com.mythicals.app",
     "productName": "Mythicals",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
     "directories": {
       "output": "dist"
     },
@@ -47,6 +51,7 @@
         "AppImage",
         "deb"
       ],
+      "maintainer": "Mythicals <noreply@mythicals.org>",
       "category": "Development",
       "icon": "assets/icon.png"
     }
