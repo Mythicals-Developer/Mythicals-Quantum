@@ -1,5 +1,5 @@
 {
-  "name": "mythicals",
+  "name": "@mythicals_agents/mythicals",
   "version": "0.1.0",
   "description": "Mythicals \u2014 an agent with its own cloud and wallet. Desktop client.",
   "main": "src/main.js",

@@ -7,3 +7,5 @@ Thumbs.db
 # never commit local config (may contain API keys)
 config.json
 *.local
+
+.npmrc
